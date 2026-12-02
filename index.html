@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eef3fc">
+<meta name="description" content="QR Studio: crea códigos QR personalizados, cotiza paquetes y organiza el seguimiento de clientes.">
+<meta property="og:title" content="QR Studio Premium">
+<meta property="og:description" content="Diseña, conecta y crece con códigos QR personalizados.">
+<meta property="og:type" content="website">
+<title>QR Studio Premium | Portal de soluciones QR</title>
+<style>
+:root{
+  --ink:#17223b;--muted:#74819a;--blue:#3478f6;--blue-deep:#235fd0;
+  --cyan:#62c5ff;--green:#1aa879;--purple:#8757d8;--pink:#c65ab2;
+  --glass:rgba(255,255,255,.64);--glass-strong:rgba(255,255,255,.82);
+  --stroke:rgba(255,255,255,.96);--line:#e2eaf6;
+  --shadow:0 18px 55px rgba(48,69,115,.12);--radius:26px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 8% 5%,#dbe8ff 0,transparent 32%),
+    radial-gradient(ellipse at 92% 14%,#e9ddff 0,transparent 29%),
+    radial-gradient(ellipse at 65% 85%,#d9f3ff 0,transparent 32%),
+    linear-gradient(135deg,#f5f7fc,#eaf0fa);
+  background-attachment:fixed;
+}
+a{color:inherit}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+.glass{
+  background:var(--glass);border:1px solid var(--stroke);
+  box-shadow:var(--shadow);backdrop-filter:blur(22px) saturate(155%);
+  -webkit-backdrop-filter:blur(22px) saturate(155%);
+}
+.topbar{
+  position:fixed;z-index:100;top:12px;left:50%;transform:translateX(-50%);
+  width:min(1220px,calc(100% - 28px));min-height:70px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:10px 16px 10px 20px;border-radius:22px;
+}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+.brand-mark{
+  width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#8bc3ff,#3478f6 70%,#245bc7);
+  color:white;font-size:22px;font-weight:900;box-shadow:0 8px 20px #3978f644;
+}
+.brand-name{font-weight:850;letter-spacing:-.5px;font-size:18px}
+.brand-name small{display:block;font-size:9px;letter-spacing:1.7px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:2px}
+.nav{display:flex;align-items:center;justify-content:flex-end;gap:3px}
+.nav a{text-decoration:none;color:#5f6e89;font-size:12px;font-weight:700;padding:11px 12px;border-radius:13px;transition:.2s;white-space:nowrap}
+.nav a:hover,.nav a.active{background:#ffffffc9;color:var(--blue);box-shadow:0 5px 18px #5a79aa17}
+.nav-cta{background:linear-gradient(135deg,#5a98ff,#2868e9)!important;color:#fff!important;box-shadow:0 8px 20px #3978f633!important}
+.menu-toggle{display:none;border:0;background:#ffffffc9;border-radius:12px;padding:9px 12px;color:#315caa;font-size:19px}
+main{padding-top:112px}
+section{scroll-margin-top:105px}
+.hero{min-height:590px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px;padding:55px 0 72px}
+.kicker{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:30px;background:#ffffffb8;border:1px solid #fff;color:#5473ad;font-size:10px;font-weight:850;letter-spacing:1.4px;text-transform:uppercase}
+.kicker i{width:7px;height:7px;background:#34bd87;border-radius:50%;box-shadow:0 0 0 4px #34bd8723}
+h1{font-size:clamp(42px,6vw,72px);line-height:.99;letter-spacing:-3.6px;margin:22px 0 20px;font-weight:850}
+.gradient-text{background:linear-gradient(105deg,#3478f6,#7c67df 55%,#54b6d7);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-copy{font-size:16px;line-height:1.75;color:#6c7992;max-width:560px;margin:0 0 27px}
+.actions{display:flex;gap:11px;flex-wrap:wrap}
+.btn{border:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 19px;border-radius:14px;font-size:12px;font-weight:800;transition:.22s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.btn-primary{color:white;background:linear-gradient(135deg,#609dff,#2868e9);box-shadow:0 10px 24px #3978f63b}
+.btn-glass{color:#42649a;background:#ffffffad;border:1px solid white}
+.micro-trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:27px;color:#8793a9;font-size:10px;font-weight:650}
+.micro-trust span{display:flex;gap:6px;align-items:center}
+.hero-visual{position:relative;min-height:430px;display:grid;place-items:center}
+.orb{position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,#dce9ff 48%,#cbdafa 70%,#e9e5ff);filter:blur(1px);opacity:.82}
+.product-card{position:relative;z-index:1;width:min(390px,100%);padding:25px;border-radius:30px;transform:rotate(2deg)}
+.product-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:21px}
+.product-top strong{font-size:13px}.tiny-pill{font-size:9px;color:#25845f;background:#e1f8ed;padding:7px 10px;border-radius:20px;font-weight:800}
+.qr-art{width:205px;height:205px;margin:7px auto 17px;border-radius:23px;background:#fff;padding:15px;box-shadow:0 12px 30px #526f9b19;display:grid;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(13,1fr);gap:3px;transform:rotate(-2deg)}
+.qr-art span{border-radius:2px;background:#203c6c}
+.qr-art span:nth-child(3n),.qr-art span:nth-child(7n){opacity:0}
+.qr-art span:nth-child(5n){background:#5597f2}
+.qr-art .finder{background:transparent!important;border:5px solid #3478f6;border-radius:5px;grid-column:span 3;grid-row:span 3;position:relative}
+.qr-art .finder:after{content:"";position:absolute;inset:5px;background:#3478f6;border-radius:2px}
+.product-label{text-align:center;font-size:10px;letter-spacing:2px;color:#8a96aa;font-weight:800}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:15px;border-top:1px solid #e8edf5;font-size:11px;color:#8290a7}
+.product-bottom b{color:#2c69d9}
+.float-chip{position:absolute;z-index:2;padding:12px 15px;border-radius:16px;font-size:11px;font-weight:800;box-shadow:var(--shadow);background:#ffffffd9;border:1px solid white}
+.chip-a{top:58px;right:0;color:#3478f6}.chip-b{bottom:68px;left:0;color:#15976d}
+.section-head{text-align:center;max-width:690px;margin:0 auto 36px}
+.section-label{font-size:10px;letter-spacing:1.8px;color:#5c83c6;font-weight:850;text-transform:uppercase}
+.section-head h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;margin:10px 0 10px}
+.section-head p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+.section{padding:68px 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.about-card{padding:30px;border-radius:var(--radius)}
+.about-card h3{font-size:20px;letter-spacing:-.6px;margin:0 0 12px}
+.about-card p{color:#74819a;font-size:13px;line-height:1.8;margin:0}
+.about-highlight{background:linear-gradient(135deg,#e9f1ffbd,#ffffffaa);border:1px solid white;border-radius:22px;padding:22px;display:flex;gap:14px;align-items:flex-start;margin-top:20px}
+.icon-tile{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border-radius:14px;background:#ffffffd9;color:#3978f6;font-size:19px;box-shadow:0 5px 16px #5476ad12}
+.about-highlight b{font-size:12px}.about-highlight small{display:block;color:#7a879e;font-size:11px;line-height:1.5;margin-top:4px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature-card{padding:23px;border-radius:22px;transition:.22s}
+.feature-card:hover{transform:translateY(-5px);box-shadow:0 22px 48px #3e5a841e}
+.feature-card .icon-tile{margin-bottom:17px;width:48px;height:48px;font-size:21px}
+.feature-card h3{font-size:15px;margin:0 0 8px}.feature-card p{color:#7a879e;font-size:11px;line-height:1.7;margin:0 0 14px}
+.feature-card a{font-size:11px;color:#3478f6;font-weight:850;text-decoration:none}
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.package{position:relative;border-radius:25px;padding:25px;display:flex;flex-direction:column;min-height:395px}
+.package h3{font-size:17px;margin:0 0 8px}.package .desc{font-size:11px;line-height:1.6;color:#7d899f;min-height:38px;margin:0 0 17px}
+.price{font-size:38px;letter-spacing:-1.5px;font-weight:850;margin:0 0 4px}.price small{font-size:11px;color:#8591a7;font-weight:650;letter-spacing:0}
+.package ul{padding:0;list-style:none;margin:18px 0 24px;display:grid;gap:12px;flex:1}
+.package li{font-size:11px;color:#65728b;display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+.package li:before{content:"✓";color:#1ca579;font-weight:900}
+.package .btn{width:100%}
+.package.featured{background:linear-gradient(155deg,#2767dc,#5b8df1 58%,#8977e5);color:white;border:1px solid #ffffffa8;box-shadow:0 22px 55px #3268c344;transform:translateY(-10px)}
+.package.featured .desc,.package.featured li{color:#e7efff}
+.package.featured li:before{color:#baffdd}
+.package.featured .price small{color:#dce7ff}
+.ribbon{position:absolute;top:16px;right:16px;background:#d9fff0;color:#087b56;border-radius:30px;padding:7px 10px;font-size:9px;font-weight:900;letter-spacing:.5px}
+.package.featured .btn{background:white;color:#2865d5;box-shadow:none}
+.package .popular{font-size:9px;letter-spacing:1.3px;color:#6b8ac4;font-weight:900;margin-bottom:11px}
+.client-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.client-card{padding:27px;border-radius:24px}
+.client-card h3{font-size:17px;margin:0 0 10px}
+.client-card p{font-size:12px;line-height:1.7;color:#74819a;margin:0}
+.steps{display:grid;gap:13px;margin-top:20px}
+.step-row{display:flex;gap:11px;align-items:flex-start}
+.step-number{flex-shrink:0;width:25px;height:25px;border-radius:9px;background:#e3edff;color:#3478f6;font-size:11px;font-weight:900;display:grid;place-items:center}
+.step-row b{font-size:11px;display:block;margin:2px 0 3px}.step-row small{font-size:10px;line-height:1.5;color:#8591a6;display:block}
+.discount-box{background:linear-gradient(130deg,#e5fff3,#f8fffc);border:1px solid #fff;padding:23px;border-radius:20px;margin-top:16px}
+.discount-box .discount-number{font-size:36px;letter-spacing:-1.5px;color:#15976d;font-weight:900}
+.discount-box p{font-size:11px;color:#728478;line-height:1.6;margin:4px 0 0}
+.testimonial{grid-column:1/-1;padding:28px 32px;border-radius:24px;background:linear-gradient(120deg,#f0eaffd9,#ffffffb3);border:1px solid white}
+.quote-mark{font-size:36px;color:#9470da;line-height:1}
+.testimonial blockquote{font-size:17px;line-height:1.7;letter-spacing:-.2px;color:#465675;margin:5px 0 18px}
+.person{display:flex;gap:11px;align-items:center}
+.avatar{width:37px;height:37px;border-radius:50%;background:linear-gradient(135deg,#9ac6ff,#9878df);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900}
+.person b{font-size:11px;display:block}.person small{font-size:10px;color:#8793a8}
+.testimonial-note{font-size:9px;color:#9aa4b5;margin-top:13px}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px;align-items:stretch}
+.contact-info{padding:28px;border-radius:25px;background:linear-gradient(145deg,#285ec2,#557fe0 65%,#8174da);color:#fff}
+.contact-info h3{font-size:23px;letter-spacing:-.7px;margin:0 0 12px}.contact-info p{font-size:12px;line-height:1.7;color:#e3edff;margin:0}
+.contact-detail{margin-top:25px;display:grid;gap:13px;font-size:11px;color:#f3f6ff}
+.contact-form{padding:27px;border-radius:25px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-field{display:grid;gap:7px;margin-bottom:13px}
+.form-field label{font-size:10px;font-weight:800;color:#687590}
+.form-field input,.form-field textarea,.form-field select{width:100%;padding:12px 13px;border-radius:12px;border:1px solid #dfe7f3;background:#ffffffb9;color:var(--ink);outline:none;font:inherit;font-size:12px}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:#80aaff;box-shadow:0 0 0 4px #6d9fff1d}
+.form-field textarea{min-height:94px;resize:vertical}
+.form-message{display:none;font-size:11px;padding:11px 13px;border-radius:12px;margin-top:12px;background:#e5f8ef;color:#16845e}
+.form-message.show{display:block}
+footer{padding:26px 0 35px;text-align:center;color:#909bb0;font-size:10px}
+.footer-line{height:1px;background:#ffffffbd;margin-bottom:22px}
+
+/* QR generator workspace */
+.nav a.nav-cta{background:linear-gradient(135deg,#5a98ff,#2868e9);color:#fff;box-shadow:0 8px 20px #3978f633}
+.qr-workspace{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;padding:27px;border-radius:28px}
+.qr-work-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px}
+.qr-step-label{font-size:9px;letter-spacing:1.7px;color:#6a8ac3;font-weight:900}
+.qr-work-head h3{font-size:21px;letter-spacing:-.7px;margin:5px 0 0}
+.qr-online{font-size:9px;color:#27835f;background:#e5f8ef;padding:8px 10px;border-radius:20px;white-space:nowrap;font-weight:850}
+.qr-online i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#35bd83;margin-right:5px}
+.qr-field{display:grid;gap:7px;margin-bottom:13px}
+.qr-field label{font-size:10px;color:#63728e;font-weight:850}
+.qr-field input:not([type=color]),.qr-field select{width:100%;border:1px solid #dce5f2;background:#ffffffbd;padding:12px 13px;border-radius:13px;color:#243452;outline:none;font-size:12px}
+.qr-field input:focus,.qr-field select:focus{border-color:#80aaff;box-shadow:0 0 0 4px #6d9fff1c}
+.qr-field input[type=color]{height:43px;width:100%;padding:4px;border-radius:12px;border:1px solid #dce5f2;background:#ffffffbd}
+.qr-field small{font-size:9px;color:#929eb1}
+.qr-two-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qr-swatches{display:flex;gap:11px;align-items:center;padding:5px 2px}
+.qr-swatch{width:28px;height:28px;border:3px solid white;border-radius:50%;background:var(--swatch);box-shadow:0 0 0 1px #d5dfed;transition:.15s}
+.qr-swatch.active{box-shadow:0 0 0 2px #3d80f3;transform:scale(1.12)}
+.qr-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:7px}
+.qr-actions .btn{padding:12px 15px}
+.qr-feedback{font-size:10px;line-height:1.5;color:#627391;background:#eff4fc;border:1px solid #e5edf8;border-radius:12px;padding:11px 13px;margin-top:12px}
+.qr-feedback.success{color:#13764f;background:#e8f8ef;border-color:#d6f2e2}
+.qr-feedback.error{color:#a33b52;background:#fff0f2;border-color:#f8dce2}
+.qr-privacy{font-size:9px;line-height:1.5;color:#929eb1;margin:12px 2px 0}
+.qr-preview-panel{border-radius:22px;padding:20px;background:linear-gradient(145deg,#f4f8ffdc,#e7efffdc);border:1px solid #ffffff}
+.qr-preview-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:17px}
+.qr-preview-top span{font-size:8px;letter-spacing:1.4px;color:#7e91b1;font-weight:900}
+.qr-render{background:#fff;border:1px solid #eef2f8;border-radius:22px;padding:18px 12px 16px;min-height:345px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 35px #48628c12}
+.qr-brand-preview{font-size:10px;letter-spacing:1.4px;font-weight:900;color:#4d6283;margin-bottom:12px;max-width:100%;overflow-wrap:anywhere;text-align:center}
+.qr-output{min-height:240px;max-width:100%;display:grid;place-items:center}
+.qr-output canvas,.qr-output img{max-width:100%;height:auto!important;display:block}
+.qr-caption-preview{font-size:9px;letter-spacing:2px;font-weight:900;color:#8a97aa;margin-top:12px;text-align:center;overflow-wrap:anywhere}
+.qr-empty{min-height:240px;width:240px;max-width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#97a7c0;background:repeating-linear-gradient(135deg,#f8faff,#f8faff 8px,#f3f7ff 8px,#f3f7ff 16px);border-radius:16px;padding:20px}
+.qr-empty span{font-size:54px;color:#9bbcf1;margin-bottom:10px}
+.qr-empty b{font-size:12px;color:#607494}
+.qr-empty small{font-size:9px;margin-top:6px;line-height:1.5}
+.qr-download-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.qr-download-actions .btn{font-size:10px;padding:11px 8px}
+.qr-download-actions .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.qr-preview-note{display:flex;gap:9px;align-items:flex-start;margin-top:15px;color:#7d8aa1}
+.qr-preview-note span{color:#4d89ef;font-size:15px}
+.qr-preview-note p{margin:0;font-size:9px;line-height:1.6}
+@media(max-width:800px){.qr-workspace{grid-template-columns:1fr;padding:18px}.qr-preview-panel{order:-1}}
+@media(max-width:560px){.qr-workspace{padding:13px}.qr-two-cols{gap:9px}.qr-actions{display:grid;grid-template-columns:1fr 1fr}.qr-download-actions{grid-template-columns:1fr}.qr-render{min-height:315px}}
+
+
+/* Premium interactive modules: quote calculator and customer follow-up */
+
+.followup-export{border:0;background:transparent;color:#3478f6;font-size:9px;font-weight:850;padding:0;cursor:pointer}
+.followup-export:hover{text-decoration:underline}
+.btn:focus-visible,.nav a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #77aaff77;outline-offset:2px}
+
+.topbar{background:rgba(255,255,255,.73);border:1px solid rgba(255,255,255,.96);box-shadow:0 18px 55px rgba(48,69,115,.14);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%)}
+.nav a{transition:background .22s ease,color .22s ease,transform .22s ease}
+.nav a:hover{transform:translateY(-1px)}
+.hero-visual .product-card{animation:floatCard 7s ease-in-out infinite}
+@keyframes floatCard{0%,100%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(1deg) translateY(-9px)}}
+.feature-card,.about-card,.package,.client-card{transition:transform .25s ease,box-shadow .25s ease}
+.feature-card:hover,.about-card:hover,.client-card:hover{transform:translateY(-4px);box-shadow:0 24px 54px rgba(48,69,115,.17)}
+.quote-workspace{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:27px;border-radius:28px}
+.quote-config,.quote-result{padding:23px;border-radius:22px;background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.9)}
+.quote-section-title{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.quote-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(140deg,#e5efff,#fff);color:#3275eb;font-size:21px}
+.quote-section-title b{display:block;font-size:15px}.quote-section-title small{display:block;color:#8591a6;font-size:10px;margin-top:4px}
+.quote-field{display:grid;gap:8px;margin-bottom:15px}
+.quote-field>label:first-child{font-size:10px;color:#687792;font-weight:850}
+.quote-field select,.quote-field input[type=number]{width:100%;padding:12px;border-radius:12px;border:1px solid #dfe7f3;background:#ffffffc9;color:#283b5b;font-size:12px}
+.addon-option{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid #e5ebf5;background:#ffffff9c;border-radius:13px;cursor:pointer;transition:.2s}
+.addon-option:has(input:checked){border-color:#8db5ff;background:#eff5ff}
+.addon-option input,.frequent-option input{accent-color:#3478f6}
+.addon-option>span{flex:1}.addon-option b,.frequent-option b{display:block;font-size:10px;color:#425472}.addon-option small,.frequent-option small{display:block;font-size:9px;color:#8793a8;margin-top:3px}.addon-option strong{font-size:10px;color:#386ec3;white-space:nowrap}
+.frequent-option{display:flex;align-items:center;gap:9px;padding:13px;background:linear-gradient(110deg,#e5fff2,#ffffffb5);border:1px solid #d8f3e6;border-radius:14px;cursor:pointer;margin:15px 0}
+.frequent-option input{flex-shrink:0}.frequent-option>span:nth-child(2){flex:1}.frequent-badge{font-size:9px;font-weight:900;color:#16845e;background:#d7f7e7;padding:7px 9px;border-radius:20px}
+.quote-recalc{width:100%}.quote-disclaimer{font-size:9px;line-height:1.5;color:#939eb0;margin:12px 2px 0}
+.quote-result{background:linear-gradient(145deg,#f8fbffb8,#eaf1ffb8);display:flex;flex-direction:column}
+.quote-result-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:9px;letter-spacing:1.2px;color:#7185a8;font-weight:900}
+.quote-live{letter-spacing:0;text-transform:none;font-size:9px;color:#16845e;background:#e2f8ed;padding:7px 9px;border-radius:20px}
+.quote-live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#34b980;margin-right:5px}
+.quote-selected{display:flex;align-items:center;gap:12px;padding:17px 0;border-bottom:1px solid #e2eaf5;margin-bottom:7px}
+.quote-selected-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:15px;background:#ffffffc9;color:#3478f6;font-size:20px}
+.quote-selected b{font-size:13px;display:block}.quote-selected small{font-size:10px;color:#8591a6;display:block;margin-top:4px}
+.quote-breakdown{display:grid;gap:0;margin:2px 0 17px}
+.quote-breakdown>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e6edf7;font-size:11px;color:#78859b}
+.quote-breakdown b{color:#405372}
+.quote-breakdown .quote-discount-row{color:#16845e}.quote-breakdown .quote-discount-row b{color:#16845e}
+.quote-total{margin-top:auto;padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.quote-total span{font-size:12px;font-weight:850;color:#536581}.quote-total strong{font-size:32px;letter-spacing:-1.3px;color:#2868e9}
+.quote-result-actions{display:flex;gap:9px;flex-wrap:wrap}.quote-result-actions .btn{flex:1;padding:12px 10px;font-size:10px}
+.quote-success{font-size:9px;color:#16845e;line-height:1.5;margin-top:12px;min-height:13px}
+.followup-workspace{margin-top:18px;padding:24px;border-radius:24px}
+.followup-intro{display:flex;gap:13px;align-items:center;margin-bottom:19px}
+.followup-icon{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;border-radius:15px;background:linear-gradient(140deg,#e4fff3,#fff);color:#1aa879;font-size:22px}
+.followup-intro h3{margin:0 0 5px;font-size:15px}.followup-intro p{margin:0;color:#8390a5;font-size:10px;line-height:1.5}
+.followup-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end}
+.followup-field{display:grid;gap:6px}.followup-field label{font-size:9px;color:#687792;font-weight:850}
+.followup-field input{width:100%;padding:11px;border:1px solid #dfe7f3;border-radius:11px;background:#ffffffc9;font-size:11px;color:#283b5b}
+.followup-form .btn{padding:12px 13px;white-space:nowrap;font-size:10px}
+.followup-list-head{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-bottom:10px;border-bottom:1px solid #e7edf5;font-size:11px}
+.followup-list-head span{font-size:9px;color:#8794a9}
+.followup-list{display:grid;gap:8px;margin-top:10px}
+.followup-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;background:#ffffffa8;border:1px solid #edf1f7}
+.followup-item.done{opacity:.58}.followup-item.done .followup-name{text-decoration:line-through}
+.followup-avatar{width:32px;height:32px;border-radius:11px;background:#e8f0ff;color:#3978e8;display:grid;place-items:center;font-size:11px;font-weight:900;flex-shrink:0}
+.followup-info{flex:1;min-width:0}.followup-name{display:block;font-size:10px;font-weight:850;color:#405372}.followup-meta{font-size:9px;color:#8793a8;display:block;margin-top:3px;overflow-wrap:anywhere}
+.followup-item button{border:0;border-radius:9px;padding:7px 9px;font-size:9px;font-weight:800;background:#eaf3ff;color:#3478f6}
+.followup-item button.remove-followup{background:#fff0f2;color:#b44d61}
+.followup-empty{font-size:10px;color:#95a0b1;text-align:center;padding:14px}
+.followup-footnote{font-size:9px;color:#9aa5b5;margin-top:12px}
+.form-message{line-height:1.5}
+@media(max-width:900px){.quote-workspace{grid-template-columns:1fr}.followup-form{grid-template-columns:1fr 1fr}.followup-form .btn{grid-column:1/-1}}
+@media(max-width:560px){.quote-workspace{padding:13px}.quote-config,.quote-result{padding:16px}.quote-result-actions{display:grid;grid-template-columns:1fr}.followup-workspace{padding:15px}.followup-form{grid-template-columns:1fr}.followup-form .btn{grid-column:auto}.quote-total strong{font-size:28px}}
+
+@media(max-width:980px){
+  .topbar{gap:10px}.nav a{padding:10px 8px;font-size:11px}
+  .hero{gap:20px}.float-chip.chip-a{right:-12px}.float-chip.chip-b{left:-12px}
+}
+@media(max-width:800px){
+  .topbar{align-items:flex-start;min-height:60px;padding:9px 12px}
+  .menu-toggle{display:block}
+  .nav{display:none;position:absolute;top:70px;left:0;right:0;padding:12px;border-radius:18px;background:#f8faffef;border:1px solid white;box-shadow:var(--shadow);grid-template-columns:1fr 1fr}
+  .nav.open{display:grid}
+  .nav a{font-size:12px;padding:12px}
+  .hero{grid-template-columns:1fr;padding:35px 0 45px;text-align:center}
+  .hero-copy{margin-left:auto;margin-right:auto}.actions,.micro-trust{justify-content:center}
+  .hero-visual{min-height:390px}.orb{width:310px;height:310px}
+  .about-grid,.client-grid,.contact-grid{grid-template-columns:1fr}
+  .feature-grid,.packages{grid-template-columns:1fr 1fr}
+  .package.featured{transform:none}
+  .testimonial{grid-column:auto}
+}
+@media(max-width:560px){
+  .container{width:min(100% - 26px,1160px)}
+  main{padding-top:94px}
+  h1{font-size:45px;letter-spacing:-2.5px}
+  .hero{padding-top:30px}
+  .hero-visual{min-height:340px}
+  .product-card{width:min(330px,95%);padding:18px}
+  .qr-art{width:180px;height:180px}
+  .float-chip{font-size:9px;padding:10px}.chip-a{top:22px!important}.chip-b{bottom:30px!important}
+  .section{padding:52px 0}
+  .feature-grid,.packages{grid-template-columns:1fr}
+  .package{min-height:0}
+  .form-grid{grid-template-columns:1fr}
+  .testimonial{padding:22px}
+  .testimonial blockquote{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar glass">
+  <a class="brand" href="#inicio" aria-label="QR Studio, inicio">
+    <span class="brand-mark">▦</span>
+    <span class="brand-name">QR Studio<small>CREA · CONECTA · CRECE</small></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  <nav class="nav" id="mainNav" aria-label="Menú principal">
+    <a href="#inicio" class="active">Inicio</a>
+    <a href="#generador" class="nav-cta">Crear QR ↗</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#paquetes">Paquetes</a>
+    <a href="#cotizador">Cotizar</a>
+    <a href="#clientes">Clientes</a>
+    <a href="#contacto" class="nav-cta">Contacto ↗</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero container" id="inicio">
+  <div>
+    <span class="kicker"><i></i> Una forma más simple de conectar</span>
+    <h1>Tu negocio.<br><span class="gradient-text">Un solo QR.</span></h1>
+    <p class="hero-copy">Convierte un código QR en la puerta de entrada a tu negocio. Comparte tus servicios, presenta tus promociones y crea relaciones duraderas con tus clientes desde una experiencia digital.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#generador">Crear mi QR <span>→</span></a>
+      <a class="btn btn-glass" href="#paquetes">Ver paquetes</a>
+    </div>
+    <div class="micro-trust">
+      <span>✦ Fácil de compartir</span><span>◈ Diseño personalizado</span><span>♡ Enfoque en clientes</span>
+    </div>
+  </div>
+  <div class="hero-visual" aria-label="Ilustración decorativa de una tarjeta de código QR">
+    <div class="orb"></div>
+    <div class="float-chip chip-a">✦ Diseño personalizado</div>
+    <div class="float-chip chip-b">♡ Clientes conectados</div>
+    <div class="product-card glass">
+      <div class="product-top"><strong>QR Studio Pass</strong><span class="tiny-pill">EXPERIENCIA DIGITAL</span></div>
+      <div class="qr-art" aria-hidden="true">
+        <span class="finder"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="product-label">ESCANEA · DESCUBRE · CONECTA</div>
+      <div class="product-bottom"><span>Tu marca, al alcance de todos</span><b>QR Studio ↗</b></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section container" id="generador">
+  <div class="section-head">
+    <span class="section-label">Creador QR · Herramienta interactiva</span>
+    <h2>Genera tu propio código QR.</h2>
+    <p>Escribe un enlace, texto o dato de contacto, personaliza los colores y descarga tu código para compartirlo.</p>
+  </div>
+  <div class="qr-workspace glass">
+    <div class="qr-form">
+      <div class="qr-work-head">
+        <div><span class="qr-step-label">TU ESPACIO DE DISEÑO</span><h3>Configura tu código</h3></div>
+        <span class="qr-online"><i></i> Generador listo</span>
+      </div>
+      <div class="qr-field">
+        <label for="qrContentType">¿Qué tipo de QR necesitas?</label>
+        <select id="qrContentType">
+          <option value="url">Página web o enlace</option>
+          <option value="text">Texto libre</option>
+          <option value="phone">Número telefónico</option>
+          <option value="email">Correo electrónico</option>
+          <option value="whatsapp">WhatsApp</option>
+        </select>
+      </div>
+      <div class="qr-field">
+        <label for="qrContent">Contenido que llevará el código</label>
+        <input id="qrContent" type="text" value="https://example.com" placeholder="Escribe aquí tu enlace o contenido">
+        <small id="qrInputHint">Ejemplo: https://tumarca.com</small>
+      </div>
+      <div class="qr-field" id="qrExtraWrap" hidden>
+        <label for="qrExtra">Mensaje para WhatsApp (opcional)</label>
+        <input id="qrExtra" type="text" placeholder="Hola, quisiera más información">
+      </div>
+      <div class="qr-two-cols">
+        <div class="qr-field">
+          <label for="qrForeground">Color del código</label>
+          <input type="color" id="qrForeground" value="#19345f">
+        </div>
+        <div class="qr-field">
+          <label for="qrBackground">Color de fondo</label>
+          <input type="color" id="qrBackground" value="#ffffff">
+        </div>
+      </div>
+      <div class="qr-field">
+        <label>Paletas rápidas</label>
+        <div class="qr-swatches">
+          <button type="button" class="qr-swatch active" data-fg="#19345f" data-bg="#ffffff" style="--swatch:#19345f" aria-label="Azul clásico"></button>
+          <button type="button" class="qr-swatch" data-fg="#126bce" data-bg="#eff8ff" style="--swatch:#126bce" aria-label="Azul océano"></button>
+          <button type="button" class="qr-swatch" data-fg="#087f5b" data-bg="#effcf5" style="--swatch:#087f5b" aria-label="Verde"></button>
+          <button type="button" class="qr-swatch" data-fg="#7138b8" data-bg="#faf3ff" style="--swatch:#7138b8" aria-label="Violeta"></button>
+          <button type="button" class="qr-swatch" data-fg="#bd3151" data-bg="#fff5f6" style="--swatch:#bd3151" aria-label="Rojo"></button>
+          <button type="button" class="qr-swatch" data-fg="#111827" data-bg="#ffffff" style="--swatch:#111827" aria-label="Negro"></button>
+        </div>
+      </div>
+      <div class="qr-two-cols">
+        <div class="qr-field">
+          <label for="qrSize">Tamaño del código</label>
+          <select id="qrSize"><option value="180">Pequeño</option><option value="240" selected>Mediano</option><option value="300">Grande</option><option value="360">Para imprimir</option></select>
+        </div>
+        <div class="qr-field">
+          <label for="qrCorrection">Corrección de errores</label>
+          <select id="qrCorrection"><option value="M">Estándar</option><option value="H" selected>Alta</option></select>
+        </div>
+      </div>
+      <div class="qr-field">
+        <label for="qrBrand">Nombre o marca (opcional)</label>
+        <input id="qrBrand" type="text" maxlength="40" placeholder="Ej. Mi negocio">
+      </div>
+      <div class="qr-actions">
+        <button type="button" class="btn btn-primary" id="generatePortalQR">✦ Generar código QR</button>
+        <button type="button" class="btn btn-glass" id="clearPortalQR">Limpiar</button>
+      </div>
+      <div class="qr-feedback" id="qrFeedback" role="status">Completa el contenido y pulsa “Generar código QR”.</div>
+      <p class="qr-privacy">El código se genera en tu navegador. El contenido no se guarda ni se envía a un servidor desde esta demostración.</p>
+    </div>
+    <div class="qr-preview-panel">
+      <div class="qr-preview-top"><b>Vista previa</b><span>LIVE PREVIEW</span></div>
+      <div class="qr-render">
+        <div class="qr-brand-preview" id="qrBrandPreview">QR STUDIO</div>
+        <div class="qr-output" id="qrOutput">
+          <div class="qr-empty"><span>▦</span><b>Tu QR aparecerá aquí</b><small>Genera un código para ver la vista previa.</small></div>
+        </div>
+        <div class="qr-caption-preview" id="qrCaptionPreview">ESCANÉAME</div>
+      </div>
+      <div class="qr-download-actions">
+        <button type="button" class="btn btn-primary" id="downloadPortalPNG" disabled>↓ Descargar PNG</button>
+        <button type="button" class="btn btn-glass" id="downloadPortalSVG" disabled>↓ Descargar SVG</button>
+      </div>
+      <div class="qr-preview-note"><span>✧</span><p>Consejo: utiliza colores oscuros sobre fondos claros y prueba el QR con la cámara antes de imprimirlo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="nosotros">
+  <div class="section-head"><span class="section-label">01 · Nosotros</span><h2>La conexión empieza con un escaneo.</h2><p>QR Studio es una propuesta digital para ayudar a negocios y emprendimientos a compartir información de forma práctica y presentar sus ofertas en un solo lugar.</p></div>
+  <div class="about-grid">
+    <article class="about-card glass">
+      <h3>Una herramienta para acercar tu negocio.</h3>
+      <p>Reunimos diseño de códigos QR, presentación de servicios y acciones comerciales en una experiencia clara. La idea es que tus clientes encuentren lo que necesitan rápidamente y puedan descubrir nuevas opciones de tu negocio.</p>
+      <div class="about-highlight"><span class="icon-tile">✧</span><span><b>Nuestra propuesta</b><small>Hacer más fácil la comunicación entre los negocios y las personas mediante herramientas QR personalizables.</small></span></div>
+    </article>
+    <article class="about-card glass">
+      <h3>¿Qué buscamos?</h3>
+      <p>Que cada código QR sea más que un enlace: una oportunidad para informar, promocionar y construir una relación con cada cliente.</p>
+      <div class="about-highlight"><span class="icon-tile">◎</span><span><b>Experiencia sencilla</b><small>Una presentación ordenada, visual y accesible desde dispositivos con cámara y lector QR.</small></span></div>
+      <div class="about-highlight"><span class="icon-tile">♡</span><span><b>Relaciones duraderas</b><small>Acciones de seguimiento y beneficios que incentiven a los clientes a volver.</small></span></div>
+    </article>
+  </div>
+</section>
+
+<section class="section container" id="servicios">
+  <div class="section-head"><span class="section-label">02 · Servicios</span><h2>Todo lo esencial, en un mismo lugar.</h2><p>Soluciones que permiten presentar tu negocio, organizar tus contenidos y mantener activa la relación con tus clientes.</p></div>
+  <div class="feature-grid">
+    <article class="feature-card glass"><span class="icon-tile">▦</span><h3>Códigos QR personalizados</h3><p>Diseños con colores, identidad visual y presentación adaptada a tu marca.</p><a href="#generador">Abrir generador ↗</a></article>
+    <article class="feature-card glass"><span class="icon-tile">⌘</span><h3>Menú y catálogo digital</h3><p>Comparte productos, servicios, menús o información mediante un acceso rápido.</p><a href="#paquetes">Conocer paquetes ↗</a></article>
+    <article class="feature-card glass"><span class="icon-tile">◷</span><h3>Seguimiento comercial</h3><p>Organiza acciones de contacto y seguimiento para acompañar a tus clientes.</p><a href="#clientes">Ver fidelización ↗</a></article>
+  </div>
+</section>
+
+<section class="section container" id="paquetes">
+  <div class="section-head"><span class="section-label">03 · Paquetes</span><h2>Elige el paquete para tu negocio.</h2><p>Tres alternativas con precios referenciales. El paquete promocional reúne servicios complementarios para ofrecer más valor.</p></div>
+  <div class="packages">
+    <article class="package glass">
+      <div class="popular">PARA EMPEZAR</div><h3>Esencial</h3><p class="desc">Para quienes necesitan compartir un enlace de forma sencilla.</p>
+      <div class="price">S/ 19<small> / paquete</small></div>
+      <ul><li>1 código QR personalizado</li><li>Enlace a página web</li><li>Colores básicos</li><li>Archivo digital PNG</li><li>Orientación inicial</li></ul>
+      <a class="btn btn-glass" href="#contacto" data-package="Esencial">Solicitar paquete</a>
+    </article>
+    <article class="package glass">
+      <div class="popular">PARA TU NEGOCIO</div><h3>Profesional</h3><p class="desc">Una presentación más completa para mostrar productos y servicios.</p>
+      <div class="price">S/ 39<small> / paquete</small></div>
+      <ul><li>Hasta 3 códigos QR</li><li>Diseño personalizado</li><li>Menú o catálogo digital</li><li>Archivos PNG y SVG</li><li>Mensaje de bienvenida</li></ul>
+      <a class="btn btn-glass" href="#contacto" data-package="Profesional">Solicitar paquete</a>
+    </article>
+    <article class="package featured">
+      <span class="ribbon">MÁS COMPLETO</span><div class="popular" style="color:#dce8ff">OFERTA DESTACADA</div><h3>Combo Promocional</h3><p class="desc">Más valor al combinar tu QR con productos y ventajas adicionales.</p>
+      <div class="price">S/ 59<small> / paquete</small></div>
+      <ul><li>Hasta 5 códigos QR personalizados</li><li>Catálogo o menú digital</li><li>Paquete de productos complementarios</li><li>Promoción especial para tus clientes</li><li>Seguimiento comercial inicial</li><li>Diseño prioritario</li></ul>
+      <a class="btn" href="#contacto" data-package="Combo Promocional">Elegir combo promocional ↗</a>
+    </article>
+  </div>
+  <p style="text-align:center;color:#98a3b5;font-size:9px;margin:18px 0 0">Precios demostrativos en soles (S/). Pueden ajustarse según materiales, cantidad y personalización.</p>
+</section>
+
+
+<section class="section container" id="cotizador">
+  <div class="section-head"><span class="section-label">04 · Cotizador inteligente</span><h2>Prepara tu cotización.</h2><p>Selecciona un paquete, agrega servicios adicionales y calcula un precio referencial al instante.</p></div>
+  <div class="quote-workspace glass">
+    <div class="quote-config">
+      <div class="quote-section-title"><span class="quote-icon">＄</span><div><b>Configura tu pedido</b><small>Personaliza el paquete para tu negocio.</small></div></div>
+      <div class="quote-field">
+        <label for="quotePackage">Paquete principal</label>
+        <select id="quotePackage">
+          <option value="essential">Esencial · S/ 19</option>
+          <option value="professional">Profesional · S/ 39</option>
+          <option value="promo" selected>Combo Promocional · S/ 59</option>
+        </select>
+      </div>
+      <div class="quote-field">
+        <label for="quoteQuantity">Cantidad de paquetes</label>
+        <input id="quoteQuantity" type="number" min="1" max="100" value="1">
+      </div>
+      <div class="quote-field">
+        <label>Servicios complementarios (venta cruzada)</label>
+        <label class="addon-option"><input type="checkbox" class="quote-addon" value="15" data-name="Diseño de marca premium"><span><b>Diseño de marca premium</b><small>Adaptación visual adicional</small></span><strong>+ S/ 15</strong></label>
+        <label class="addon-option"><input type="checkbox" class="quote-addon" value="12" data-name="Catálogo extendido"><span><b>Catálogo extendido</b><small>Más espacio para productos y servicios</small></span><strong>+ S/ 12</strong></label>
+        <label class="addon-option"><input type="checkbox" class="quote-addon" value="18" data-name="Pack promocional extra"><span><b>Pack promocional extra</b><small>Oferta complementaria para tus clientes</small></span><strong>+ S/ 18</strong></label>
+      </div>
+      <label class="frequent-option"><input id="frequentCustomer" type="checkbox"><span><b>Cliente frecuente</b><small>Aplicar beneficio ilustrativo del 10%</small></span><span class="frequent-badge">10% OFF</span></label>
+      <button class="btn btn-primary quote-recalc" id="recalculateQuote" type="button">Actualizar cotización ↗</button>
+      <p class="quote-disclaimer">Precios demostrativos en soles. La cotización no constituye una oferta comercial definitiva.</p>
+    </div>
+    <div class="quote-result">
+      <div class="quote-result-top"><span>RESUMEN DE TU PEDIDO</span><span class="quote-live"><i></i> Cálculo automático</span></div>
+      <div class="quote-selected"><div class="quote-selected-icon">▦</div><div><b id="quoteChosenName">Combo Promocional</b><small id="quoteChosenDescription">Hasta 5 códigos QR + catálogo y promoción</small></div></div>
+      <div class="quote-breakdown">
+        <div><span>Paquete principal</span><b id="quoteBase">S/ 59.00</b></div>
+        <div><span>Servicios adicionales</span><b id="quoteExtras">S/ 0.00</b></div>
+        <div><span>Cantidad</span><b id="quoteQtyLabel">1</b></div>
+        <div class="quote-discount-row"><span>Descuento aplicado</span><b id="quoteDiscount">− S/ 0.00</b></div>
+      </div>
+      <div class="quote-total"><span>Total estimado</span><strong id="quoteTotal">S/ 59.00</strong></div>
+      <div class="quote-result-actions">
+        <button class="btn btn-primary" id="downloadQuote" type="button">↓ Descargar cotización</button>
+        <a class="btn btn-glass" href="#contacto" id="requestQuote">Solicitar información</a>
+      </div>
+      <div class="quote-success" id="quoteStatus" role="status">Elige tus opciones para ver el precio final.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="clientes">
+  <div class="section-head"><span class="section-label">04 · Clientes</span><h2>Que cada cliente quiera volver.</h2><p>La fidelización no termina con la primera compra: continúa con atención, seguimiento y beneficios especiales.</p></div>
+  <div class="client-grid">
+    <article class="client-card glass">
+      <h3>Seguimiento comercial</h3><p>Mantén una comunicación cercana después de cada consulta o compra y conoce mejor las necesidades de tus clientes.</p>
+      <div class="steps">
+        <div class="step-row"><span class="step-number">1</span><span><b>Registra el contacto</b><small>Guarda los datos autorizados y el interés del cliente.</small></span></div>
+        <div class="step-row"><span class="step-number">2</span><span><b>Realiza el seguimiento</b><small>Consulta si necesita ayuda o información adicional.</small></span></div>
+        <div class="step-row"><span class="step-number">3</span><span><b>Invita a regresar</b><small>Comunica novedades y beneficios relevantes.</small></span></div>
+      </div>
+    </article>
+    <article class="client-card glass">
+      <h3>Descuento por cliente frecuente</h3><p>Reconoce a las personas que vuelven a comprar con una ventaja especial.</p>
+      <div class="discount-box"><div class="discount-number">10% OFF</div><b style="font-size:12px;color:#34745e">Beneficio de cliente frecuente</b><p>Ejemplo de promoción: aplica en una próxima compra al cumplir las condiciones definidas por el negocio.</p></div>
+    </article>
+    <article class="testimonial glass">
+      <div class="quote-mark">“</div>
+      <blockquote>“Con el código QR puedo compartir la información de mi negocio de una manera más rápida y presentar mis promociones en un solo lugar.”</blockquote>
+      <div class="person"><div class="avatar">MC</div><div><b>María C.</b><small>Cliente de ejemplo · Emprendimiento local</small></div></div>
+      <div class="testimonial-note">Testimonio ilustrativo creado para mostrar cómo podría presentarse la opinión de un cliente real.</div>
+    </article>
+  </div>
+
+  <div class="followup-workspace glass">
+    <div class="followup-intro">
+      <span class="followup-icon">♡</span>
+      <div><h3>Seguimiento comercial</h3><p>Registra clientes y fechas de contacto para organizar la fidelización. Los datos se guardan únicamente en este navegador.</p></div>
+    </div>
+    <form id="followupForm" class="followup-form">
+      <div class="followup-field"><label for="followupName">Nombre del cliente</label><input id="followupName" required maxlength="70" placeholder="Ej. Ana Pérez"></div>
+      <div class="followup-field"><label for="followupContact">Correo o teléfono</label><input id="followupContact" required maxlength="100" placeholder="Contacto del cliente"></div>
+      <div class="followup-field"><label for="followupDate">Próximo seguimiento</label><input id="followupDate" type="date" required></div>
+      <button class="btn btn-primary" type="submit">+ Registrar seguimiento</button>
+    </form>
+    <div class="followup-list-head"><b>Clientes por contactar</b><span><span id="followupCount">0 registros</span> · <button type="button" class="followup-export" id="exportFollowups">Descargar lista</button></span></div>
+    <div class="followup-list" id="followupList"><p class="followup-empty">Todavía no hay seguimientos registrados.</p></div>
+    <div class="followup-footnote">Herramienta demostrativa local: no sincroniza los datos con otros dispositivos ni con un servidor.</div>
+  </div>
+
+</section>
+
+<section class="section container" id="contacto">
+  <div class="section-head"><span class="section-label">05 · Contacto</span><h2>Hablemos de tu próximo QR.</h2><p>Cuéntanos qué necesita tu negocio y prepara una solicitud de información.</p></div>
+  <div class="contact-grid">
+    <div class="contact-info glass">
+      <h3>Tu idea puede empezar aquí.</h3><p>Selecciona un paquete o describe tu proyecto. Al enviar, podrás descargar tu solicitud como archivo de texto.</p>
+      <div class="contact-detail"><span>✉ &nbsp; contacto@qrstudio.demo</span><span>◷ &nbsp; Atención: lunes a viernes</span><span>◎ &nbsp; Servicio digital</span></div>
+    </div>
+    <form class="contact-form glass" id="contactForm">
+      <div class="form-grid">
+        <div class="form-field"><label for="name">Nombre</label><input id="name" name="name" required placeholder="Tu nombre"></div>
+        <div class="form-field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" required placeholder="nombre@correo.com"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field"><label for="business">Nombre del negocio</label><input id="business" name="business" placeholder="Tu negocio"></div>
+        <div class="form-field"><label for="package">Paquete de interés</label><select id="package" name="package"><option value="">Selecciona una opción</option><option>Esencial</option><option>Profesional</option><option>Combo Promocional</option><option>Quiero una cotización personalizada</option></select></div>
+      </div>
+      <div class="form-field"><label for="message">¿Qué necesitas?</label><textarea id="message" name="message" placeholder="Describe brevemente tu idea o requerimiento..."></textarea></div>
+      <button class="btn btn-primary" type="submit">Enviar solicitud de demostración ↗</button>
+      <div class="form-message" id="formMessage" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="container">
+  <div class="footer-line"></div>
+  <b>QR Studio</b> · Diseña, conecta y crece.
+  <div style="margin-top:7px">QR Studio Premium · Portal interactivo de una sola página · © 2026</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+
+// Functional QR generator embedded in this same one-page portal.
+let currentPortalQRCode=null;
+function loadExternalScript(src){
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=src;
+    script.onload=resolve;
+    script.onerror=()=>reject(new Error('No se pudo cargar la biblioteca QR.'));
+    document.head.appendChild(script);
+  });
+}
+async function ensureQRCodeLibrary(){
+  if(window.QRCode)return true;
+  try{await loadExternalScript('https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js');}
+  catch(error){return false;}
+  return !!window.QRCode;
+}
+function setQRFeedback(message,type=''){
+  const el=document.getElementById('qrFeedback');
+  el.textContent=message;
+  el.className='qr-feedback'+(type?' '+type:'');
+}
+function buildQRContent(){
+  const type=document.getElementById('qrContentType').value;
+  const raw=document.getElementById('qrContent').value.trim();
+  const extra=document.getElementById('qrExtra').value.trim();
+  if(!raw)throw new Error('Escribe el contenido que deseas guardar en el código QR.');
+  if(type==='url'){
+    const value=/^https?:\/\//i.test(raw)?raw:'https://'+raw;
+    try{new URL(value);}catch(e){throw new Error('Escribe una dirección web válida.');}
+    return value;
+  }
+  if(type==='phone'){
+    const phone=raw.replace(/[^\d+]/g,'');
+    if(phone.replace(/\D/g,'').length<6)throw new Error('Escribe un número telefónico válido.');
+    return 'tel:'+phone;
+  }
+  if(type==='email'){
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw))throw new Error('Escribe un correo electrónico válido.');
+    return 'mailto:'+raw;
+  }
+  if(type==='whatsapp'){
+    const phone=raw.replace(/\D/g,'');
+    if(phone.length<8)throw new Error('Escribe el número de WhatsApp con código de país.');
+    return 'https://wa.me/'+phone+(extra?'?text='+encodeURIComponent(extra):'');
+  }
+  return raw;
+}
+async function generatePortalQR(){
+  const button=document.getElementById('generatePortalQR');
+  button.disabled=true;button.textContent='Generando…';
+  try{
+    const available=await ensureQRCodeLibrary();
+    if(!available)throw new Error('No se pudo cargar el generador QR. Comprueba tu conexión a internet e inténtalo de nuevo.');
+    const content=buildQRContent();
+    const size=parseInt(document.getElementById('qrSize').value,10);
+    const foreground=document.getElementById('qrForeground').value;
+    const background=document.getElementById('qrBackground').value;
+    const correction=document.getElementById('qrCorrection').value;
+    const output=document.getElementById('qrOutput');
+    output.innerHTML='';
+    currentPortalQRCode=new QRCode(output,{
+      text:content,width:size,height:size,
+      colorDark:foreground,colorLight:background,
+      correctLevel:correction==='H'?QRCode.CorrectLevel.H:QRCode.CorrectLevel.M
+    });
+    const brand=document.getElementById('qrBrand').value.trim();
+    document.getElementById('qrBrandPreview').textContent=brand||'QR STUDIO';
+    document.getElementById('qrCaptionPreview').textContent='ESCANÉAME';
+    document.getElementById('downloadPortalPNG').disabled=false;
+    document.getElementById('downloadPortalSVG').disabled=false;
+    setQRFeedback('¡Código QR generado correctamente! Ya puedes descargarlo y probarlo con la cámara de tu teléfono.','success');
+    output.dataset.content=content;
+  }catch(error){
+    setQRFeedback(error.message||'Ocurrió un problema al generar el código QR.','error');
+  }finally{
+    button.disabled=false;button.textContent='✦ Generar código QR';
+  }
+}
+function getGeneratedQRData(){
+  const output=document.getElementById('qrOutput');
+  const canvas=output.querySelector('canvas');
+  if(canvas){
+    try{return canvas.toDataURL('image/png');}catch(e){}
+  }
+  const image=output.querySelector('img');
+  if(image&&image.src)return image.src;
+  return null;
+}
+function downloadPortalQR(format){
+  const output=document.getElementById('qrOutput');
+  const data=getGeneratedQRData();
+  if(!data){
+    setQRFeedback('Primero genera un código QR para poder descargarlo.','error');
+    return;
+  }
+  const link=document.createElement('a');
+  if(format==='png'){
+    link.href=data;link.download='mi-codigo-qr.png';
+    document.body.appendChild(link);link.click();link.remove();
+    return;
+  }
+  // Build a true vector SVG from QRCode.js module data (not a raster image wrapper).
+  const qrData=currentPortalQRCode&&currentPortalQRCode._oQRCode;
+  if(qrData&&typeof qrData.getModuleCount==='function'&&typeof qrData.isDark==='function'){
+    const count=qrData.getModuleCount();
+    const quiet=4, unit=8, full=count+quiet*2, dimension=full*unit;
+    const foreground=document.getElementById('qrForeground').value;
+    const background=document.getElementById('qrBackground').value;
+    const rects=[];
+    for(let row=0;row<count;row++){
+      for(let col=0;col<count;col++){
+        if(qrData.isDark(row,col)){
+          rects.push('<rect x="'+((col+quiet)*unit)+'" y="'+((row+quiet)*unit)+'" width="'+unit+'" height="'+unit+'"/>');
+        }
+      }
+    }
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+dimension+'" height="'+dimension+'" viewBox="0 0 '+dimension+' '+dimension+'"><title>Código QR generado por QR Studio</title><rect width="100%" height="100%" fill="'+background+'"/><g fill="'+foreground+'">'+rects.join('')+'</g></svg>';
+    const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    link.href=url;link.download='mi-codigo-qr.svg';
+    document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    return;
+  }
+  // Fallback for versions of the QR library without exposed module data.
+  const image=new Image();
+  image.onload=()=>{
+    const width=image.naturalWidth||240,height=image.naturalHeight||240;
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><image href="'+data+'" width="'+width+'" height="'+height+'"/></svg>';
+    const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='mi-codigo-qr.svg';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  image.src=data;
+}
+function resetQRGenerator(){
+  document.getElementById('qrContent').value='';
+  document.getElementById('qrExtra').value='';
+  document.getElementById('qrBrand').value='';
+  document.getElementById('qrOutput').innerHTML='<div class="qr-empty"><span>▦</span><b>Tu QR aparecerá aquí</b><small>Genera un código para ver la vista previa.</small></div>';
+  document.getElementById('qrBrandPreview').textContent='QR STUDIO';
+  document.getElementById('qrCaptionPreview').textContent='ESCANÉAME';
+  document.getElementById('downloadPortalPNG').disabled=true;
+  document.getElementById('downloadPortalSVG').disabled=true;
+  setQRFeedback('Se limpió el generador. Escribe un nuevo contenido para comenzar.');
+}
+const qrTypeControl=document.getElementById('qrContentType');
+qrTypeControl.addEventListener('change',()=>{
+  const type=qrTypeControl.value;
+  const hints={
+    url:'Ejemplo: https://tumarca.com',
+    text:'Escribe una frase, dirección o información breve.',
+    phone:'Incluye el código de país. Ejemplo: +51987654321',
+    email:'Ejemplo: contacto@tumarca.com',
+    whatsapp:'Incluye el código de país, sin espacios. Ejemplo: 51987654321'
+  };
+  document.getElementById('qrInputHint').textContent=hints[type];
+  document.getElementById('qrContent').placeholder=hints[type];
+  document.getElementById('qrExtraWrap').hidden=type!=='whatsapp';
+});
+document.getElementById('generatePortalQR').addEventListener('click',generatePortalQR);
+document.getElementById('clearPortalQR').addEventListener('click',resetQRGenerator);
+document.getElementById('downloadPortalPNG').addEventListener('click',()=>downloadPortalQR('png'));
+document.getElementById('downloadPortalSVG').addEventListener('click',()=>downloadPortalQR('svg'));
+
+const qrRefreshIds=['qrContent','qrForeground','qrBackground','qrSize','qrCorrection','qrBrand'];
+qrRefreshIds.forEach(id=>{
+  const field=document.getElementById(id);
+  if(field)field.addEventListener('change',()=>{
+    if(document.getElementById('qrOutput').querySelector('canvas, img'))generatePortalQR();
+  });
+});
+
+document.querySelectorAll('.qr-swatch').forEach(swatch=>swatch.addEventListener('click',()=>{
+  document.querySelectorAll('.qr-swatch').forEach(item=>item.classList.remove('active'));
+  swatch.classList.add('active');
+  document.getElementById('qrForeground').value=swatch.dataset.fg;
+  document.getElementById('qrBackground').value=swatch.dataset.bg;
+  if(document.getElementById('qrOutput').querySelector('canvas, img'))generatePortalQR();
+}));
+
+const menuToggle=document.getElementById('menuToggle');
+const nav=document.getElementById('mainNav');
+menuToggle.addEventListener('click',()=>{
+  const isOpen=nav.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded',String(isOpen));
+  menuToggle.textContent=isOpen?'×':'☰';
+});
+nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+  nav.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded','false');
+  menuToggle.textContent='☰';
+}));
+document.querySelectorAll('[data-package]').forEach(link=>link.addEventListener('click',()=>{
+  const selected=link.dataset.package;
+  const contactSelect=document.getElementById('package');
+  if(contactSelect)contactSelect.value=selected;
+  const quoteSelect=document.getElementById('quotePackage');
+  if(quoteSelect){
+    quoteSelect.value=selected==='Esencial'?'essential':selected==='Profesional'?'professional':'promo';
+    updateQuoteCalculator();
+  }
+}));
+const sections=[...document.querySelectorAll('main section[id]')];
+const menuLinks=[...nav.querySelectorAll('a[href^="#"]')];
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        menuLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  sections.forEach(section=>observer.observe(section));
+}
+document.getElementById('contactForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  const form=event.currentTarget;
+  if(!form.reportValidity())return;
+  const data=new FormData(form);
+  const summary=[
+    'SOLICITUD DE INFORMACIÓN — QR STUDIO',
+    'Nombre: '+data.get('name'),
+    'Correo: '+data.get('email'),
+    'Negocio: '+(data.get('business')||'No indicado'),
+    'Paquete: '+(data.get('package')||'Sin seleccionar'),
+    'Requerimiento: '+(data.get('message')||'No indicado'),
+    '',
+    'Solicitud generada desde el portal QR Studio.'
+  ].join(String.fromCharCode(10));
+  const blob=new Blob([summary],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='solicitud-qr-studio.txt';a.click();
+  URL.revokeObjectURL(url);
+  const message=document.getElementById('formMessage');
+  message.textContent=`Gracias, ${data.get('name')}. Tu solicitud se descargó como archivo de texto. Para recibirla automáticamente, habría que conectar el portal a un servicio de correo o servidor.`;
+  message.classList.add('show');
+  form.reset();
+});
+
+// Interactive package calculator. Prices are sample amounts in Peruvian soles.
+const packageCatalog={
+  essential:{name:'Esencial',price:19,description:'1 código QR personalizado · enlace web · PNG'},
+  professional:{name:'Profesional',price:39,description:'Hasta 3 códigos QR · diseño personalizado · catálogo'},
+  promo:{name:'Combo Promocional',price:59,description:'Hasta 5 códigos QR + catálogo y promoción complementaria'}
+};
+function formatPEN(amount){return 'S/ '+Number(amount).toFixed(2);}
+function updateQuoteCalculator(){
+  const selected=document.getElementById('quotePackage');
+  if(!selected)return;
+  const pack=packageCatalog[selected.value]||packageCatalog.promo;
+  const qty=Math.max(1,Math.min(100,parseInt(document.getElementById('quoteQuantity').value,10)||1));
+  document.getElementById('quoteQuantity').value=qty;
+  const extras=[...document.querySelectorAll('.quote-addon:checked')];
+  const extrasPerPackage=extras.reduce((sum,item)=>sum+Number(item.value),0);
+  const subtotal=(pack.price+extrasPerPackage)*qty;
+  const frequent=document.getElementById('frequentCustomer').checked;
+  let discountRate=frequent?0.10:0;
+  if(qty>=5)discountRate+=0.05;
+  discountRate=Math.min(discountRate,0.15);
+  const discount=subtotal*discountRate;
+  const total=subtotal-discount;
+  document.getElementById('quoteChosenName').textContent=pack.name;
+  document.getElementById('quoteChosenDescription').textContent=pack.description;
+  document.getElementById('quoteBase').textContent=formatPEN(pack.price*qty);
+  document.getElementById('quoteExtras').textContent=formatPEN(extrasPerPackage*qty);
+  document.getElementById('quoteQtyLabel').textContent=String(qty);
+  document.getElementById('quoteDiscount').textContent='− '+formatPEN(discount)+' ('+Math.round(discountRate*100)+'%)';
+  document.getElementById('quoteTotal').textContent=formatPEN(total);
+  const names=extras.map(item=>item.dataset.name);
+  document.getElementById('quoteStatus').textContent='Incluye: '+pack.name+(names.length?' + '+names.join(', '):'')+'. '+(frequent?'Beneficio de cliente frecuente aplicado.':'');
+  return {pack,qty,extrasPerPackage,extras,names,subtotal,discountRate,discount,total};
+}
+function downloadQuoteFile(){
+  const quote=updateQuoteCalculator();
+  if(!quote)return;
+  const lines=[
+    'COTIZACIÓN — QR STUDIO',
+    'Paquete: '+quote.pack.name,
+    'Descripción: '+quote.pack.description,
+    'Cantidad: '+quote.qty,
+    'Paquete principal: '+formatPEN(quote.pack.price*quote.qty),
+    'Servicios adicionales: '+formatPEN(quote.extrasPerPackage*quote.qty),
+    'Adicionales: '+(quote.names.join(', ')||'Ninguno'),
+    'Descuento: '+Math.round(quote.discountRate*100)+'% ('+formatPEN(quote.discount)+')',
+    'TOTAL ESTIMADO: '+formatPEN(quote.total),
+    '',
+    'Precios demostrativos sujetos a confirmación.'
+  ];
+  const blob=new Blob([lines.join(String.fromCharCode(10))],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='cotizacion-qr-studio.txt';a.click();
+  URL.revokeObjectURL(url);
+}
+['quotePackage','quoteQuantity','frequentCustomer'].forEach(id=>{
+  const element=document.getElementById(id);
+  if(element)element.addEventListener('input',updateQuoteCalculator);
+  if(element)element.addEventListener('change',updateQuoteCalculator);
+});
+document.querySelectorAll('.quote-addon').forEach(item=>item.addEventListener('change',updateQuoteCalculator));
+document.getElementById('recalculateQuote').addEventListener('click',updateQuoteCalculator);
+document.getElementById('downloadQuote').addEventListener('click',downloadQuoteFile);
+document.getElementById('requestQuote').addEventListener('click',()=>{
+  const packageSelect=document.getElementById('package');
+  if(packageSelect)packageSelect.value=document.getElementById('quotePackage').selectedOptions[0].text.split(' · ')[0];
+});
+
+// Customer follow-up list stored only in the visitor's current browser.
+const FOLLOWUP_STORAGE_KEY='qrStudioFollowups_v1';
+function readFollowups(){
+  try{return JSON.parse(localStorage.getItem(FOLLOWUP_STORAGE_KEY)||'[]');}
+  catch(error){return [];}
+}
+function saveFollowups(items){
+  try{localStorage.setItem(FOLLOWUP_STORAGE_KEY,JSON.stringify(items));return true;}
+  catch(error){return false;}
+}
+function renderFollowups(){
+  const list=document.getElementById('followupList');
+  if(!list)return;
+  const items=readFollowups();
+  document.getElementById('followupCount').textContent=items.length+' registro'+(items.length===1?'':'s');
+  list.innerHTML='';
+  if(!items.length){
+    const empty=document.createElement('p');empty.className='followup-empty';
+    empty.textContent='Todavía no hay seguimientos registrados.';
+    list.appendChild(empty);return;
+  }
+  items.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  items.forEach(item=>{
+    const row=document.createElement('div');row.className='followup-item'+(item.done?' done':'');
+    const avatar=document.createElement('span');avatar.className='followup-avatar';
+    avatar.textContent=(item.name||'?').trim().slice(0,1).toUpperCase();
+    const info=document.createElement('span');info.className='followup-info';
+    const name=document.createElement('span');name.className='followup-name';name.textContent=item.name;
+    const meta=document.createElement('span');meta.className='followup-meta';meta.textContent=item.contact+' · Seguimiento: '+item.date;
+    info.append(name,meta);
+    const done=document.createElement('button');done.type='button';done.textContent=item.done?'Reabrir':'Completado';done.dataset.action='toggle';done.dataset.id=item.id;
+    const remove=document.createElement('button');remove.type='button';remove.textContent='Eliminar';remove.className='remove-followup';remove.dataset.action='remove';remove.dataset.id=item.id;
+    row.append(avatar,info,done,remove);list.appendChild(row);
+  });
+}
+document.getElementById('followupForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  const name=document.getElementById('followupName').value.trim();
+  const contact=document.getElementById('followupContact').value.trim();
+  const date=document.getElementById('followupDate').value;
+  if(!name||!contact||!date)return;
+  const entries=readFollowups();
+  entries.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,contact,date,done:false});
+  if(!saveFollowups(entries)){
+    alert('No se pudo guardar en este navegador. Comprueba el espacio disponible o los permisos.');
+    return;
+  }
+  event.currentTarget.reset();renderFollowups();
+});
+document.getElementById('followupList').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-action]');
+  if(!button)return;
+  const id=button.dataset.id;
+  let items=readFollowups();
+  if(button.dataset.action==='toggle')items=items.map(item=>item.id===id?{...item,done:!item.done}:item);
+  if(button.dataset.action==='remove')items=items.filter(item=>item.id!==id);
+  saveFollowups(items);renderFollowups();
+});
+renderFollowups();
+
+document.getElementById('exportFollowups').addEventListener('click',()=>{
+  const items=readFollowups();
+  if(!items.length){
+    alert('Todavía no hay clientes registrados para descargar.');
+    return;
+  }
+  const quoteCSV=value=>'"'+String(value??'').replace(/"/g,'""')+'"';
+  const rows=[['Cliente','Contacto','Fecha de seguimiento','Estado']];
+  items.forEach(item=>rows.push([item.name,item.contact,item.date,item.done?'Completado':'Pendiente']));
+  const csv=rows.map(row=>row.map(quoteCSV).join(';')).join(String.fromCharCode(10));
+  const blob=new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='seguimiento-clientes-qr-studio.csv';a.click();
+  URL.revokeObjectURL(url);
+});
+
+updateQuoteCalculator();
+
+</script>
+</body>
+</html>
